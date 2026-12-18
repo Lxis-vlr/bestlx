@@ -1,14 +1,14 @@
 {
   "name": "BESTLX",
   "short_name": "BESTLX",
-  "description": "Lectura, retos sociales, uso de redes y frase del día.",
+  "description": "Aprender, hábitos, clases y diario en un solo lugar.",
   "lang": "es",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#060504",
-  "theme_color": "#060504",
+  "background_color": "#FBF8F1",
+  "theme_color": "#FBF8F1",
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
