@@ -656,10 +656,10 @@ V.habitos = () => {
     ${blk('leer', 'Leer', `${pg}/${meta} págs`, leer)}
     ${blk('agua', 'Agua', `${v}/8 vasos`, `<div class="vasos" aria-hidden="true">${Array.from({ length: 8 }, (_, i) => `<i class="${i < v ? 'on' : ''}"></i>`).join('')}</div><button class="btn pri" data-a="agua">+1 vaso</button>`)}
     ${blk('reto', 'Reto social', `nivel ${r.l} · ${NIVELES[r.l - 1]}`, `<p class="titulo sm">${esc(r.texto) || '…'}</p>${reto}`)}
+    ${card(`${h2('Preguntas para conversar')}<div class="seg wrap">${Object.keys(SITS).map(k => `<button data-a="sit" data-v="${k}" class="${ui.sit === k ? 'on' : ''}">${SITS[k]}</button>`).join('')}</div><p class="titulo sm">${esc(lista[ui.q % (lista.length || 1)] || '…')}</p><button class="btn pri" data-a="otra">Otra pregunta</button>`)}
     ${blk('cuerpo', 'Cuerpo', 'rutina o 8.000 pasos', `
       ${mas('Rutinas', D.ap.rutinas.map(x => `<div class="rutina"><div class="row between"><b>${esc(x.nombre)}</b><span class="muted small">${x.min} min</span></div><ol class="ejs">${x.ej.map(z => `<li>${esc(z)}</li>`).join('')}</ol><button class="btn" data-a="rutina" data-v="${x.id}">Terminé esta rutina</button></div>`).join(''))}
       ${mas('Pasos y sueño', `<div class="row"><div class="grow"><label for="s-p">Pasos de hoy</label><input id="s-p" type="number" inputmode="numeric" min="0" value="${num(s.Pasos) || ''}"></div><div class="grow"><label for="s-s">Horas que dormiste</label><input id="s-s" type="number" inputmode="decimal" step="0.5" min="0" value="${num(s['Sueño']) || ''}"></div></div><button class="btn pri" data-a="salud">Guardar</button>`)}`)}
-    ${mas('Preguntas para conversar', `<div class="seg wrap">${Object.keys(SITS).map(k => `<button data-a="sit" data-v="${k}" class="${ui.sit === k ? 'on' : ''}">${SITS[k]}</button>`).join('')}</div><p class="titulo sm">${esc(lista[ui.q % (lista.length || 1)] || '…')}</p><button class="btn" data-a="otra">Otra pregunta</button>`)}
     ${mas('Personas que no quieres perder', personasBody())}`);
 };
 function personasDue() { return S.personas.filter(p => !p['Último'] || addDays(String(p['Último']), num(p.Cada) || 14) <= hoy()); }
